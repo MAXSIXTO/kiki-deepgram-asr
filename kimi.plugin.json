@@ -1,0 +1,80 @@
+{
+  "name": "deepgram-nango-asr",
+  "version": "0.1.0",
+  "description": "Deepgram speech-to-text for Kiki voice transcription, authenticated through the Nango proxy.",
+  "interface": {
+    "displayName": "Deepgram via Nango",
+    "shortDescription": "Transcribe inbound voice messages with Deepgram through a Nango connection",
+    "developerName": "Sergio Valenzuela"
+  },
+  "x-kiki": {
+    "engines": { "kiki": "^0.4.0" },
+    "entry": "./entry.mjs",
+    "permissions": {
+      "net": ["https://api.nango.dev"],
+      "secrets": true
+    },
+    "asrProviders": [
+      {
+        "id": "deepgram",
+        "label": "Deepgram via Nango",
+        "description": "Speech-to-text through a Nango proxy connection"
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "nangoSecretKey": {
+            "type": "string",
+            "secret": true,
+            "title": "Nango secret key",
+            "description": "Environment secret key from the Nango dashboard. Stored by Kiki; never sent anywhere except api.nango.dev."
+          },
+          "connectionId": {
+            "type": "string",
+            "title": "Nango connection ID",
+            "placeholder": "YOUR_CONNECTION_ID",
+            "description": "The Deepgram connection whose credentials Nango should inject."
+          },
+          "integrationId": {
+            "type": "string",
+            "title": "Nango integration ID",
+            "default": "deepgram",
+            "description": "The Nango integration (provider config) key for Deepgram."
+          },
+          "nangoHost": {
+            "type": "string",
+            "title": "Nango host",
+            "default": "https://api.nango.dev",
+            "advanced": true
+          },
+          "model": {
+            "type": "string",
+            "title": "Deepgram model",
+            "default": "nova-3",
+            "enum": ["nova-3", "nova-3-general", "nova-2", "nova-2-general", "enhanced", "base"]
+          },
+          "language": {
+            "type": "string",
+            "title": "Language hint",
+            "placeholder": "en",
+            "description": "Optional BCP-47 or Deepgram language code. Leave empty to let Deepgram use the model default."
+          },
+          "smartFormat": {
+            "type": "boolean",
+            "title": "Smart formatting",
+            "default": true
+          },
+          "punctuate": {
+            "type": "boolean",
+            "title": "Punctuation",
+            "default": true
+          }
+        },
+        "required": ["nangoSecretKey", "connectionId"]
+      }
+    }
+  }
+}
