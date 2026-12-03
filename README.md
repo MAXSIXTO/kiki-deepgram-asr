@@ -18,6 +18,23 @@ a voice agent.
 | Settings | `nangoSecretKey` (secret), `connectionId`, `integrationId`, `nangoHost`, `model`, `language`, `smartFormat`, `punctuate` |
 | Network | `https://api.nango.dev` (or your `nangoHost`) |
 
+## Verified in Kiki 0.7.3
+
+Loading this package in the released `kiki-linux-x64` 0.7.3 binary, with only
+`kimi.plugin.json` and `entry.mjs` present and one record in
+`$KIKI_HOME/plugins/installed.json`, `GET /api/plugins` returned:
+
+```json
+{"id":"deepgram-nango-asr","displayName":"Deepgram via Nango","version":"0.1.0",
+ "enabled":true,"state":"ok","hasErrors":false,
+ "asrProviders":[{"id":"deepgram","label":"Deepgram via Nango",
+ "description":"Speech-to-text through a Nango proxy connection"}]}
+```
+
+That covers the Kiki side: manifest accepted, entry executed, registered
+provider matched the manifest. The Deepgram side (proxy auth plus a real
+transcript) is what you check with the section below.
+
 ## 1. Nango side
 
 1. Nango dashboard → **Integrations → Configure New Integration → Deepgram**.
@@ -27,7 +44,7 @@ a voice agent.
 3. **Environment settings → API keys** → copy the environment **secret key**
    (`environment:proxy` scope is enough). Do not paste it into this repo.
 
-Quick check from a terminal (replace the placeholders):
+Check the connection from a terminal (replace the placeholders):
 
 ```sh
 curl "https://api.nango.dev/proxy/v1/auth/token" \
@@ -41,9 +58,11 @@ A JSON response means the proxy path and connection are good.
 ## 2. Kiki side
 
 ```sh
-/plugins install --trust ./kiki-deepgram-asr
+/plugins install --trust https://github.com/MAXSIXTO/kiki-deepgram-asr
 /plugins enable deepgram-nango-asr
 ```
+
+Or from a local checkout: `/plugins install --trust ./kiki-deepgram-asr`.
 
 Then **Settings → the plugin →** fill in the Nango secret key and connection ID.
 
